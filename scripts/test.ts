@@ -28,6 +28,6 @@ if (output === module.expected_test_output) {
   console.log(`Correct! the answer was ${output}`);
 } else {
   console.log(
-    `Incorrect, your answer was ${output} correct answer was ${module.expected_test_output}`
+    `Incorrect, your answer was ${output}, correct answer is ${module.expected_test_output}`
   );
 }
