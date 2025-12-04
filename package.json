@@ -1,0 +1,21 @@
+{
+  "name": "aoc_2025_typescript",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen.ts",
+    "test": "node scripts/test.ts",
+    "start": "node scripts/start.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.17.1",
+  "devDependencies": {
+    "@types/node": "^24.10.1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
