@@ -101,3 +101,31 @@ export function calculateSurroundingCells(
 
   return neighbors;
 }
+
+export class Range {
+  min: number;
+  max: number;
+
+  constructor(min: number, max: number) {
+    this.min = min;
+    this.max = max;
+  }
+
+  includes(num: number): boolean {
+    return num >= this.min && num < this.max;
+  }
+}
+
+export class RangeInclusive {
+  min: number;
+  max: number;
+
+  constructor(min: number, max: number) {
+    this.min = min;
+    this.max = max;
+  }
+
+  includes(num: number): boolean {
+    return num >= this.min && num <= this.max;
+  }
+}
