@@ -111,21 +111,45 @@ export class Range {
     this.max = max;
   }
 
+  static newInclusive(min: number, max: number): Range {
+    return new Range(min, max + 1);
+  }
+
+  clone(): Range {
+    return new Range(this.min, this.max);
+  }
+
   includes(num: number): boolean {
     return num >= this.min && num < this.max;
   }
-}
 
-export class RangeInclusive {
-  min: number;
-  max: number;
-
-  constructor(min: number, max: number) {
-    this.min = min;
-    this.max = max;
+  size(): number {
+    return this.max - this.min;
   }
 
-  includes(num: number): boolean {
-    return num >= this.min && num <= this.max;
+  /**
+   * merges two ranges if they overlap
+   */
+  merge(other: Range): Range | null {
+    if (this.min <= other.min && this.max > other.max) {
+      return this;
+    }
+
+    if (other.min <= this.min && other.max > this.max) {
+      return other;
+    }
+
+    if (this.min < other.min && this.max < other.max && this.max > other.min) {
+      return new Range(this.min, other.max);
+    }
+
+    if (other.min < this.min && other.max < this.max && other.max > this.min) {
+      return new Range(other.min, this.max);
+    }
+    return null;
+  }
+
+  midpoint(): number {
+    return (this.max - 1 + this.min) / 2;
   }
 }

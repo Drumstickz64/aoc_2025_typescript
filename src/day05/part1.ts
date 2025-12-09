@@ -1,4 +1,4 @@
-import { RangeInclusive } from "../utils.ts";
+import { Range } from "../utils.ts";
 
 export function solution(input: string): number {
   const [freshIdsSection, ingredientSection] = input.split("\n\n");
@@ -18,7 +18,7 @@ export function solution(input: string): number {
 function parseRange(str: string) {
   const [min, max] = str.split("-");
 
-  return new RangeInclusive(parseInt(min), parseInt(max));
+  return Range.newInclusive(parseInt(min), parseInt(max));
 }
 
 export const expected_test_output = 3;
