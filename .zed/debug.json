@@ -8,7 +8,7 @@
     "label": "package.json > test",
     "request": "launch",
     "type": "pwa-node",
-    "args": ["run", "start", "day05", "2"],
+    "args": ["run", "test", "day07"],
     "cwd": "C:\\Users\\ALMUSTAQBAL\\Documents\\dev\\aoc_2025_typescript",
     "runtimeExecutable": "$ZED_CUSTOM_TYPESCRIPT_RUNNER",
     "env": {},

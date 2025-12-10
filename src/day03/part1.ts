@@ -1,7 +1,9 @@
+import { splitLines } from "../utils.ts";
+
 export function solution(input: string): number {
   let sum = 0;
 
-  for (const bank of input.split("\n")) {
+  for (const bank of splitLines(input)) {
     let slot1 = parseInt(bank[0]);
     let slot2 = parseInt(bank[1]);
 
@@ -21,8 +23,8 @@ export function solution(input: string): number {
   return sum;
 }
 
-export const expected_test_output = 357;
-export const test_input = `
+export const expectedTestOutput = 357;
+export const testInput = `
 987654321111111
 811111111111119
 234234234234278

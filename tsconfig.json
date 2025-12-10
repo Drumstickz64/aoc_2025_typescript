@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    /* Type Checking */
+    "strict": true /* Enable all strict type-checking options. (Recommended) */,
+    "noImplicitOverride": true /* Ensure overriding members in derived classes are marked with 'override'. */,
+
+    /* Modules */
+    "module": "NodeNext" /* Specify module code generation: "NodeNext" is modern for Node.js. Use "ESNext" for bundlers. */,
+    "moduleResolution": "NodeNext" /* Specify how modules are resolved. "NodeNext" for modern Node.js, "Bundler" for bundlers. */,
+    "esModuleInterop": true /* Allow default imports from modules with no default export. (Recommended) */,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "allowSyntheticDefaultImports": true /* Allow default imports from modules with no default export. Implied by esModuleInterop. */,
+    "resolveJsonModule": true /* Include modules imported via .json files. */,
+
+    /* Project Structure */
+    "rootDir": "./src" /* Specify the root directory of input files. */,
+    "forceConsistentCasingInFileNames": true /* Ensure that casing is correct in imports. (Recommended) */,
+    "skipLibCheck": true /* Skip type checking of all declaration files (*.d.ts). (Improves build speed) */
+  },
+  "include": ["src/**/*"] /* Files to include in the project. */,
+  "exclude": ["node_modules"] /* Files to exclude from the project. */
+}

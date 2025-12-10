@@ -1,9 +1,9 @@
-import { Range } from "../utils.ts";
+import { Range, splitLines } from "../utils.ts";
 
 export function solution(input: string): number {
   const [freshIdsSection, ingredientSection] = input.split("\n\n");
-  const freshIds = freshIdsSection.split("\n").map(parseRange);
-  const ingredients = ingredientSection.split("\n").map((str) => parseInt(str));
+  const freshIds = splitLines(freshIdsSection).map(parseRange);
+  const ingredients = splitLines(ingredientSection).map((str) => parseInt(str));
 
   let freshIngredientCount = 0;
   for (const ingredient of ingredients) {
@@ -21,8 +21,8 @@ function parseRange(str: string) {
   return Range.newInclusive(parseInt(min), parseInt(max));
 }
 
-export const expected_test_output = 3;
-export const test_input = `
+export const expectedTestOutput = 3;
+export const testInput = `
 3-5
 10-14
 16-20

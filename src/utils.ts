@@ -1,3 +1,7 @@
+export function splitLines(str: string): string[] {
+  return str.split(/\r?\n/);
+}
+
 export function* chunks(str: string, size: number): Generator<string> {
   for (let i = 0; i < str.length; i += size) {
     yield str.slice(i, i + size);

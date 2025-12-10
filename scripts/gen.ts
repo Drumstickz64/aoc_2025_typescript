@@ -17,8 +17,8 @@ const template = `export function solution(input: string): number {
     return 0;
 }
 
-export const expected_test_output = ???;
-export const test_input = \`\`.trim();
+export const expectedTestOutput = ???;
+export const testInput = \`\`.trim();
 `;
 
 const inputFetchPromise = fetch(
@@ -27,7 +27,7 @@ const inputFetchPromise = fetch(
     headers: {
       cookie: `session=${session}`,
     },
-  }
+  },
 ).then((resp) => resp.text());
 
 await fs.mkdir(`src/${day}`);
@@ -36,7 +36,7 @@ await fs.mkdir(`src/${day}`);
   async (part) =>
     await fs.writeFile(`src/${day}/part${part}.ts`, template, {
       encoding: "utf-8",
-    })
+    }),
 );
 
 const input = await inputFetchPromise;

@@ -1,23 +1,20 @@
+import { splitLines } from "../utils.ts";
+
 export function solution(input: string): number {
   let password = 0;
   let dial = 50;
 
-  input.split("\n").forEach((line) => {
-    console.log("line => " + line);
+  splitLines(input).forEach((line) => {
     const direction = line.charAt(0) === "L" ? -1 : 1;
 
     let amount = parseInt(line.slice(1));
     password += Math.floor(amount / 100);
-    console.log("full rotations => " + Math.floor(amount / 100));
     amount -= 100 * Math.floor(amount / 100);
 
     const rotation = amount * direction;
-    console.log("rotation => " + rotation);
     let nextDial = dial + rotation;
-    console.log(`dial,nextDial => ${dial},${nextDial}`);
 
     if (nextDial === 0 || (dial !== 0 && nextDial < 0) || nextDial > 99) {
-      console.log("+1");
       password += 1;
     }
 
@@ -26,16 +23,14 @@ export function solution(input: string): number {
     }
     nextDial %= 100;
 
-    console.log(`true dial,nextDial => ${dial},${nextDial}`);
-
     dial = nextDial;
   });
 
   return password;
 }
 
-export const expected_test_output = 6;
-export const test_input = `
+export const expectedTestOutput = 6;
+export const testInput = `
 L68
 L30
 R48

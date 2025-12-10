@@ -1,8 +1,8 @@
-import { Range } from "../utils.ts";
+import { Range, splitLines } from "../utils.ts";
 
 export function solution(input: string): number {
   const [freshIdsSection, _] = input.split("\n\n");
-  const freshIds = mergeRanges(freshIdsSection.split("\n").map(parseRange));
+  const freshIds = mergeRanges(splitLines(freshIdsSection).map(parseRange));
 
   return freshIds.reduce((sum, range) => sum + range.size(), 0);
 }
@@ -46,8 +46,8 @@ function mergeRanges(ranges: Range[]): Range[] {
   return finalRanges;
 }
 
-export const expected_test_output = 14;
-export const test_input = `
+export const expectedTestOutput = 14;
+export const testInput = `
 3-5
 10-14
 12-18

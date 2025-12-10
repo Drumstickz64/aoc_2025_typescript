@@ -1,4 +1,4 @@
-import { calculateSurroundingCells, enumerate, parseGrid } from "../utils.ts";
+import { calculateSurroundingCells, parseGrid } from "../utils.ts";
 
 type CellValue = "@" | ".";
 
@@ -6,7 +6,7 @@ export function solution(input: string): number {
   const [cells, width, height] = parseGrid(
     input,
     "\n",
-    (str) => str as CellValue,
+    (str) => str as CellValue
   );
 
   let accessibleRollCount = 0;
@@ -18,7 +18,7 @@ export function solution(input: string): number {
     const surroundingCellPositions = calculateSurroundingCells(
       cellPosition,
       width,
-      height,
+      height
     );
 
     let surroundingRollCount = 0;
@@ -36,8 +36,8 @@ export function solution(input: string): number {
   return accessibleRollCount;
 }
 
-export const expected_test_output = 13;
-export const test_input = `
+export const expectedTestOutput = 13;
+export const testInput = `
 ..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@

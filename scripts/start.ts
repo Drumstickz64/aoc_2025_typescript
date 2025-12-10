@@ -3,8 +3,9 @@ import process from "node:process";
 
 type SolutionModule = {
   solution: (input: string) => number;
-  expected_test_output: number;
-  test_input: string;
+  expectedTestOutput: number;
+  testInput: string;
+  shouldTrimInput?: string;
 };
 
 const args = process.argv.slice(2);
@@ -18,7 +19,7 @@ if (!day) {
 const part = parseInt(partStr);
 if (isNaN(part) || part < 1 || part > 2) {
   throw new Error(
-    `invalid value '${partStr}' for argument 'part', most provide either 1 or 2`
+    `invalid value '${partStr}' for argument 'part', must provide either 1 or 2`,
   );
 }
 
@@ -27,5 +28,7 @@ const input = await fs.readFile(`src/${day}/input.txt`, {
   encoding: "utf-8",
 });
 
-const output = module.solution(input.trim());
+const output = module.solution(
+  (module.shouldTrimInput ?? true) ? input.trim() : input,
+);
 console.log("Your answer was: " + output);

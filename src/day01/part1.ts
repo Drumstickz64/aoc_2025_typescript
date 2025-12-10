@@ -1,8 +1,10 @@
+import { splitLines } from "../utils.ts";
+
 export function solution(input: string): number {
   let password = 0;
   let dial = 50;
 
-  input.split("\n").forEach((line) => {
+  splitLines(input).forEach((line) => {
     const direction = line.charAt(0) === "L" ? -1 : 1;
     const amount = parseInt(line.slice(1));
     const rotation = amount * direction;
@@ -21,8 +23,8 @@ export function solution(input: string): number {
   return password;
 }
 
-export const expected_test_output = 3;
-export const test_input = `
+export const expectedTestOutput = 3;
+export const testInput = `
 L68
 L30
 R48
