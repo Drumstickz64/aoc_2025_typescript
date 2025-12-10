@@ -2,6 +2,15 @@ export function splitLines(str: string): string[] {
   return str.split(/\r?\n/);
 }
 
+export type Vec = {
+  x: number;
+  y: number;
+};
+
+export function vec(x: number, y: number): Vec {
+  return { x, y };
+}
+
 export function* chunks(str: string, size: number): Generator<string> {
   for (let i = 0; i < str.length; i += size) {
     yield str.slice(i, i + size);
@@ -20,6 +29,16 @@ export function* enumerate<T>(seq: Iterable<T>): Generator<[number, T]> {
     yield [i, item];
     i++;
   }
+}
+
+export function dedupe<T, K>(arr: T[], keySelector: (item: T) => K): T[] {
+  const seen = new Set<K>();
+  return arr.filter((item) => {
+    const key = keySelector(item);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function parseGrid<T>(
